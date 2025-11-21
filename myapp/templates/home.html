@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lung Cancer Prediction</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- AOS (Animate On Scroll) CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #F0F4F8; /* Light grey background */
+            color: #333333; /* Dark text */
+        }
+        .navbar {
+            background-color: #0A4C6E; /* Dark blue */
+        }
+        .navbar-brand, .nav-link {
+            color: #FFFFFF !important; /* White text */
+        }
+        .section {
+            padding: 80px 0;
+            background-color: #FFFFFF; /* White background */
+        }
+        .section h2 {
+            margin-bottom: 30px;
+            color: #0A4C6E; /* Dark blue */
+        }
+        .floating-upload {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            animation: bounce 2s infinite;
+        }
+        .floating-upload .btn {
+            width: 90px; /* Bigger button */
+            height: 90px; /* Bigger button */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #FF6B6B; /* Soft red */
+            border: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        .floating-upload img {
+            width: 50px; /* Bigger icon */
+            height: 50px; /* Bigger icon */
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+        .dynamic-image {
+            width: 100%;
+            height: auto;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+        .video-carousel {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .video-carousel video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .carousel-control-prev, .carousel-control-next {
+            width: 5%;
+        }
+        .carousel-indicators {
+            bottom: 20px;
+        }
+        .content-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: justify;
+        }
+        .image-right {
+            float: right;
+            margin: 0 0 20px 20px;
+            width: 400px;
+            border-radius: 10px;
+        }
+        .footer {
+            background-color: #0A4C6E; /* Dark blue */
+            color: #FFFFFF; /* White text */
+            padding: 20px 0;
+            text-align: center;
+        }
+        .footer a {
+            color: #FF6B6B; /* Soft red */
+            text-decoration: none;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        /* Modal Styling */
+        .modal-content {
+            background-color: #FFFFFF; /* White background */
+            border-radius: 10px;
+        }
+        .modal-header {
+            border-bottom: 1px solid #0A4C6E; /* Dark blue */
+        }
+        .modal-title {
+            color: #0A4C6E; /* Dark blue */
+        }
+        .btn-primary {
+            background-color: #FF6B6B; /* Soft red */
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #E55A5A; /* Darker red */
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Lung Cancer Prediction</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#awareness">Awareness</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#prediction">Prediction</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Full-Screen Video Carousel -->
+    <div id="videoCarousel" class="carousel slide video-carousel" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <video autoplay muted loop>
+                    <source src="static\istockphoto-1338640481-640_adpp_is.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <div class="carousel-item">
+                <video autoplay muted loop>
+                    <source src="static\x.webm" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <div class="carousel-item">
+                <video autoplay muted loop>
+                    <source src="static\y.webm" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#videoCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#videoCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container content-section">
+            <h2 class="text-center" data-aos="fade-down">About Lung Cancer</h2>
+            <div class="row">
+                <div class="col-md-6" data-aos="fade-right">
+                    <p>Lung cancer is one of the most common and serious types of cancer worldwide. It occurs when abnormal cells grow uncontrollably in the lungs, forming tumors that can interfere with lung function. Lung cancer is the leading cause of cancer-related deaths globally, accounting for more deaths than breast, prostate, and colorectal cancers combined.</p>
+                    <p>There are two main types of lung cancer: <strong>non-small cell lung cancer (NSCLC)</strong> and <strong>small cell lung cancer (SCLC)</strong>. NSCLC is the most common type, accounting for about 85% of cases, while SCLC is more aggressive and spreads more quickly.</p>
+                    <p>Risk factors for lung cancer include smoking, exposure to secondhand smoke, radon gas, asbestos, and air pollution. Early detection is crucial for improving survival rates, as symptoms often do not appear until the disease has advanced.</p>
+                </div>
+                <div class="col-md-6" data-aos="fade-left">
+                    <img src="media/lung.png" alt="Lung Image" class="image-right">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awareness Section -->
+    <section id="awareness" class="section bg-light">
+        <div class="container content-section">
+            <h2 class="text-center" data-aos="fade-down">Lung Cancer Awareness</h2>
+            <div class="row">
+                <div class="col-md-6" data-aos="fade-right">
+                    <p>Raising awareness about lung cancer is essential for early detection and prevention. Here are some key points to consider:</p>
+                    <ul>
+                        <li><strong>Quit Smoking:</strong> Smoking is the leading cause of lung cancer. Quitting smoking can significantly reduce your risk.</li>
+                        <li><strong>Avoid Secondhand Smoke:</strong> Exposure to secondhand smoke can also increase the risk of lung cancer.</li>
+                        <li><strong>Regular Check-ups:</strong> Regular health check-ups and screenings can help detect lung cancer early.</li>
+                        <li><strong>Healthy Lifestyle:</strong> Maintain a healthy diet, exercise regularly, and avoid exposure to harmful chemicals.</li>
+                        <li><strong>Know the Symptoms:</strong> Be aware of symptoms such as persistent cough, chest pain, shortness of breath, and unexplained weight loss.</li>
+                    </ul>
+                    <p>By spreading awareness, we can encourage more people to take preventive measures and seek early treatment.</p>
+                </div>
+                <div class="col-md-6" data-aos="fade-left">
+                    <img src="media/cancer.png" alt="Awareness Image" class="image-right">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prediction Section -->
+    <section id="prediction" class="section">
+        <div class="container content-section">
+            <h2 class="text-center" data-aos="fade-down">Lung Cancer Prediction</h2>
+            <div class="row">
+                <div class="col-md-6" data-aos="fade-right">
+                    <p>Our web application uses advanced machine learning algorithms to predict lung cancer from X-ray images. By analyzing patterns in the images, our system can identify potential signs of lung cancer with high accuracy.</p>
+                    <p>To get started, simply upload your X-ray image using the floating upload button. Our system will process the image and provide you with a prediction. Early detection can save lives, so don't hesitate to take the first step.</p>
+                </div>
+                <div class="col-md-6" data-aos="fade-left">
+                    <img src="media/pred.png" alt="Prediction Image" class="image-right">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Upload Button -->
+    <div class="floating-upload">
+        <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#uploadModal">
+            <img src="media/x.png" alt="Upload Icon">
+        </button>
+    </div>
+
+    <!-- Upload Modal -->
+    <div class="modal fade" id="uploadModal" tabindex="-1" aria-labelledby="uploadModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="uploadModalLabel">Upload X-ray Image</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form method="post" enctype="multipart/form-data" action="{% url 'upload_image' %}">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="xray_image" class="form-label">Choose an X-ray image (JPG or PNG):</label>
+                            <input type="file" class="form-control" id="xray_image" name="xray_image" accept=".jpg,.jpeg,.png" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Upload</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Lung Cancer Prediction. All rights reserved.</p>
+            <p>Contact us: <a href="mailto:ponmaniboopathy@gmail.com">ponmaniboopathy@gmail.com</a> | Phone: 8524977556</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+    <!-- AOS (Animate On Scroll) JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000, // Animation duration
+            once: true, // Whether animation should happen only once
+        });
+    </script>
+</body>
+</html>

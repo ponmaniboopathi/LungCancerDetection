@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- AOS (Animate On Scroll) CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #F0F4F8; /* Light grey background */
+            color: #333333; /* Dark text */
+        }
+        .navbar {
+            background-color: #0A4C6E; /* Dark blue */
+        }
+        .navbar-brand {
+            color: #FFFFFF !important; /* White text */
+        }
+        .card {
+            margin-top: 20px;
+            border: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .card-title {
+            color: #0A4C6E; /* Dark blue */
+            font-weight: bold;
+        }
+        .btn-primary {
+            background-color: #FF6B6B; /* Soft red */
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #E55A5A; /* Darker red */
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Lung Cancer Detection</a>
+        </div>
+    </nav>
+
+    <!-- Result Section -->
+    <div class="container mt-5">
+        <h1 class="text-center" data-aos="fade-down">Result</h1>
+        <div class="card mx-auto" style="width: 18rem;" data-aos="fade-up">
+            <img src="{{ image_url }}" class="card-img-top" alt="X-ray Image">
+            <div class="card-body">
+                <h5 class="card-title">{{ result }}</h5>
+            </div>
+        </div>
+        <div class="text-center mt-4" data-aos="fade-up">
+            <a href="{% url 'home' %}" class="btn btn-primary">Go Back</a>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+    <!-- AOS (Animate On Scroll) JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000, // Animation duration
+            once: true, // Whether animation should happen only once
+        });
+    </script>
+</body>
+</html>
